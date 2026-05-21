@@ -1,0 +1,567 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #f7f3ec;
+    --sage: #5c7a6a;
+    --sage-light: #e8f0eb;
+    --sage-mid: #8fa99a;
+    --clay: #b8654a;
+    --clay-light: #f3e9e4;
+    --ink: #2a2118;
+    --muted: #7a6e64;
+    --white: #ffffff;
+    --border: rgba(92,122,106,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--clay); }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 14px;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover { color: var(--sage); }
+  .nav-links a.active { color: var(--sage); font-weight: 500; }
+
+  .nav-cta {
+    background: var(--sage);
+    color: var(--white) !important;
+    border-radius: 40px;
+    padding: 7px 18px !important;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: #4a6657; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #edf4ef 0%, #f7f3ec 60%, #f3e9e4 100%);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clay);
+    background: var(--clay-light);
+    border-radius: 40px;
+    padding: 4px 14px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    border-radius: 40px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--sage);
+    border: 1.5px solid var(--sage);
+    border-radius: 40px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+
+  /* INTRO BAND */
+  .intro-band {
+    background: var(--sage);
+    padding: 1.4rem 2rem;
+    display: flex;
+    gap: 0;
+  }
+
+  .intro-band p {
+    color: rgba(255,255,255,0.9);
+    font-size: 14.5px;
+    line-height: 1.8;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  /* TOOLS SECTION */
+  .section {
+    padding: 3rem 2rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 480px;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .tool-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .tool-card:hover {
+    border-color: var(--sage-mid);
+    transform: translateY(-2px);
+  }
+
+  .tool-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 20px;
+  }
+
+  .icon-sage { background: var(--sage-light); color: var(--sage); }
+  .icon-clay { background: var(--clay-light); color: var(--clay); }
+
+  .tool-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .tool-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tool-arrow {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--ink);
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-strip h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .about-strip h2 em { color: var(--sage-mid); font-style: italic; }
+
+  .about-strip p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+
+  .stat-card .number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-card .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* BLOG PREVIEW */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 2rem;
+  }
+
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .blog-thumb {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .bg-sage { background: var(--sage-light); color: var(--sage); }
+  .bg-clay { background: var(--clay-light); color: var(--clay); }
+  .bg-warm { background: #f0ece4; color: #8a7a6a; }
+
+  .blog-body {
+    padding: 1rem 1.2rem 1.4rem;
+  }
+
+  .blog-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 0.4rem;
+  }
+
+  .blog-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sage);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+
+<h2 class="sr-only">Rediseño conceptual del sitio web Coaching &amp; Psicoterapia</h2>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">nueva<span>psico</span>terapia</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Inicio</a></li>
+    <li><a href="#">Relajación</a></li>
+    <li><a href="#">Distorsiones</a></li>
+    <li><a href="#">Metáforas</a></li>
+    <li><a href="#">Pruebas</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="580" cy="80" r="180" fill="#c4d9cc" opacity="0.3"/>
+    <circle cx="620" cy="300" r="130" fill="#dcc9bf" opacity="0.25"/>
+    <circle cx="480" cy="360" r="90" fill="#a3c4b5" opacity="0.2"/>
+    <path d="M460 60 Q540 140 500 240 Q460 340 560 380" stroke="#5c7a6a" stroke-width="1" fill="none" opacity="0.2"/>
+    <path d="M520 30 Q600 100 580 200 Q560 300 640 340" stroke="#b8654a" stroke-width="0.8" fill="none" opacity="0.15"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-tag">Coaching &amp; Psicoterapia</div>
+    <h1>Tu espacio de<br><em>crecimiento</em><br>y bienestar</h1>
+    <p>Accede a los recursos terapéuticos diseñados para acompañarte en cada etapa de tu proceso. Materiales de relajación, herramientas cognitivas y mucho más.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Explorar recursos</a>
+      <a href="#" class="btn-secondary">Conocer más</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <p>"Desde esta página puedes acceder a los materiales que vamos a necesitar más frecuentemente en el desarrollo de la terapia. De antemano, agradezco todos los comentarios que vayáis dejando."</p>
+</div>
+
+<!-- TOOLS SECTION -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-label">Recursos disponibles</div>
+    <h2 class="section-title">Materiales para tu proceso</h2>
+    <p>Explora las herramientas y contenidos organizados para apoyar tu terapia y bienestar personal.</p>
+  </div>
+
+  <div class="tools-grid">
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-sage"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i></div>
+      <h3>Entrenamiento Relajación</h3>
+      <p>Técnicas y ejercicios guiados para alcanzar un estado de calma profunda.</p>
+      <div class="tool-arrow">Ver ejercicios →</div>
+    </a>
+
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-clay"><i class="ti ti-brain" aria-hidden="true"></i></div>
+      <h3>Las Distorsiones</h3>
+      <p>Identifica y trabaja los patrones de pensamiento que limitan tu bienestar.</p>
+      <div class="tool-arrow">Explorar →</div>
+    </a>
+
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-sage"><i class="ti ti-quote" aria-hidden="true"></i></div>
+      <h3>Metáforas Terapéuticas</h3>
+      <p>Herramientas narrativas para comprender y transformar tu experiencia.</p>
+      <div class="tool-arrow">Leer →</div>
+    </a>
+
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-clay"><i class="ti ti-clipboard-check" aria-hidden="true"></i></div>
+      <h3>Pruebas &amp; Tests</h3>
+      <p>Cuestionarios de autoconocimiento para guiar tu proceso terapéutico.</p>
+      <div class="tool-arrow">Hacer prueba →</div>
+    </a>
+
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-sage"><i class="ti ti-writing" aria-hidden="true"></i></div>
+      <h3>Blog para Usuarios</h3>
+      <p>Artículos y reflexiones pensados especialmente para ti.</p>
+      <div class="tool-arrow">Leer blog →</div>
+    </a>
+
+    <a href="#" class="tool-card">
+      <div class="tool-icon icon-clay"><i class="ti ti-player-play" aria-hidden="true"></i></div>
+      <h3>Media</h3>
+      <p>Audios y recursos multimedia de apoyo terapéutico.</p>
+      <div class="tool-arrow">Ver media →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div>
+    <h2>Un enfoque<br><em>integrativo</em><br>y cercano</h2>
+    <p>La psicoterapia y el coaching son herramientas poderosas cuando van de la mano de un proceso personalizado y comprometido. Cada recurso de esta plataforma está pensado para acompañarte.</p>
+    <a href="#" class="btn-primary" style="display:inline-block; margin-top: 0.5rem;">Contáctame</a>
+  </div>
+  <div class="about-right">
+    <div class="stat-card">
+      <div class="number">10+</div>
+      <div class="stat-label">años de experiencia</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">3</div>
+      <div class="stat-label">idiomas disponibles</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">∞</div>
+      <div class="stat-label">recursos en línea</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">100%</div>
+      <div class="stat-label">compromiso contigo</div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG PREVIEW -->
+<section class="section">
+  <div class="section-label">Del blog</div>
+  <h2 class="section-title">Últimas publicaciones</h2>
+
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-thumb bg-sage">◌</div>
+      <div class="blog-body">
+        <div class="blog-tag">Mindfulness</div>
+        <h4>Cómo la respiración transforma tu estado emocional</h4>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb bg-clay">⌁</div>
+      <div class="blog-body">
+        <div class="blog-tag">Cognición</div>
+        <h4>Las 10 distorsiones cognitivas más comunes</h4>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb bg-warm">◇</div>
+      <div class="blog-body">
+        <div class="blog-tag">Coaching</div>
+        <h4>El arte de escucharte a ti mismo</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">nuevapsicoterapia</div>
+  <p>Coaching &amp; Psicoterapia · nuevapsicoterapia.weebly.com</p>
+  <p style="font-size:12px; color: #b8a99a;">Diseño conceptual · 2026</p>
+</footer>
